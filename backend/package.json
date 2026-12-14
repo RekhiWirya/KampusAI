@@ -1,0 +1,1 @@
+{"name":"kampusai-backend","private":true,"type":"module","scripts":{"dev":"node --watch server.mjs","start":"node server.mjs"},"engines":{"node":">=22.13.0"},"dependencies":{"express":"^5.1.0","bcryptjs":"^3.0.2","jsonwebtoken":"^9.0.2"}}
