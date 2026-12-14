@@ -1,1 +1,18 @@
-{"name":"kampusai-backend","private":true,"type":"module","scripts":{"dev":"node --watch server.mjs","start":"node server.mjs"},"engines":{"node":">=22.13.0"},"dependencies":{"@libsql/client":"^0.18.0","bcryptjs":"^3.0.2","dotenv":"^18.0.10","express":"^5.1.0","jsonwebtoken":"^9.0.2"}}
+{
+  "name": "kampusai-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env --watch server.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
