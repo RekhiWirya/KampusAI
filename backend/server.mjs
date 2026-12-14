@@ -405,7 +405,11 @@ app.use((err, req, res, next) => {
 // Menjalankan server
 const PORT = Number(process.env.PORT || 3001);
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log('Database Turso berhasil terhubung!');
-  console.log(`KampusAI API http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log('Database Turso berhasil terhubung!');
+    console.log(`KampusAI API http://localhost:${PORT}`);
+  });
+}
+
+export default app;
