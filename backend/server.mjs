@@ -64,7 +64,7 @@ for (const [table, items] of [
 ]) {
   await db.batch(
     items.map((item, i) => ({
-      sql: `INSERT OR IGNORE INTO ${table} VALUES (?, ?)`,
+      sql: table === 'modules' ? 'INSERT INTO modules (id, content) VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET content = excluded.content' : `INSERT OR IGNORE INTO ${table} VALUES (?, ?)`,
       args: [i, JSON.stringify(item)]
     })),
     'write'
